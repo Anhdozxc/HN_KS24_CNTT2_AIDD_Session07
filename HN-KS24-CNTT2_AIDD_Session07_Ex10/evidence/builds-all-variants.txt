@@ -1,0 +1,45 @@
+=== EX10 PRODUCTION BUILD CHECK (ALL 3 VARIANTS) ===
+Timestamp: 2026-12-15T04:22:39.880Z
+
+--- 01-one-sentence (exit=0) ---
+> build
+> vite build
+
+[36mvite v7.1.5 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 31 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.41 kB[22m[1m[22m[2m │ gzip:  0.29 kB[22m
+[2mdist/[22m[35massets/index-BqIlGdtW.css  [39m[1m[2m  3.44 kB[22m[1m[22m[2m │ gzip:  1.04 kB[22m
+[2mdist/[22m[36massets/index-BUIcuvYj.js   [39m[1m[2m196.88 kB[22m[1m[22m[2m │ gzip: 61.77 kB[22m
+[32m✓ built in 2.16s[39m
+
+--- 02-detailed-prompt (exit=0) ---
+> build
+> vite build
+
+[36mvite v7.1.5 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 31 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.41 kB[22m[1m[22m[2m │ gzip:  0.29 kB[22m
+[2mdist/[22m[35massets/index-nrFnbWg3.css  [39m[1m[2m  3.55 kB[22m[1m[22m[2m │ gzip:  1.04 kB[22m
+[2mdist/[22m[36massets/index-DQSXpzjQ.js   [39m[1m[2m197.47 kB[22m[1m[22m[2m │ gzip: 62.07 kB[22m
+[32m✓ built in 1.83s[39m
+
+--- 03-spec-driven (exit=0) ---
+> build
+> vite build
+
+[36mvite v7.1.5 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 31 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.41 kB[22m[1m[22m[2m │ gzip:  0.29 kB[22m
+[2mdist/[22m[35massets/index-C_cVgYve.css  [39m[1m[2m  3.44 kB[22m[1m[22m[2m │ gzip:  1.04 kB[22m
+[2mdist/[22m[36massets/index-DRRAKsHV.js   [39m[1m[2m196.92 kB[22m[1m[22m[2m │ gzip: 61.84 kB[22m
+[32m✓ built in 2.44s[39m
+

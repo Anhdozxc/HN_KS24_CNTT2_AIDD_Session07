@@ -1,0 +1,202 @@
+﻿TAP version 13
+# (node:19500) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: AC-01: Đặt lại thành công hủy dòng cũ, tạo dòng mới giữ nguyên thông tin và bỏ qua trường thừa
+not ok 1 - AC-01: Đặt lại thành công hủy dòng cũ, tạo dòng mới giữ nguyên thông tin và bỏ qua trường thừa
+  ---
+  duration_ms: 208.7145
+  type: 'test'
+  location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex10\\variants\\03-spec-driven\\tests\\reschedule-booking.test.mjs:147:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex10/variants/03-spec-driven/tests/reschedule-booking.test.mjs:173:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: AC-06: Cho phép đặt lại lịch gốc từ ngày hôm qua sang đúng ngày hôm nay
+not ok 2 - AC-06: Cho phép đặt lại lịch gốc từ ngày hôm qua sang đúng ngày hôm nay
+  ---
+  duration_ms: 29.237
+  type: 'test'
+  location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex10\\variants\\03-spec-driven\\tests\\reschedule-booking.test.mjs:224:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex10/variants/03-spec-driven/tests/reschedule-booking.test.mjs:241:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AC-02: Trùng giờ ở ngày mới (toàn phần, một phần, lồng nhau) trả 409 và giữ nguyên dòng cũ
+not ok 3 - AC-02: Trùng giờ ở ngày mới (toàn phần, một phần, lồng nhau) trả 409 và giữ nguyên dòng cũ
+  ---
+  duration_ms: 78.9576
+  type: 'test'
+  location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex10\\variants\\03-spec-driven\\tests\\reschedule-booking.test.mjs:249:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex10/variants/03-spec-driven/tests/reschedule-booking.test.mjs:299:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AC-03: Giờ liền kề trước và sau ở ngày mới không bị coi là trùng giờ
+not ok 4 - AC-03: Giờ liền kề trước và sau ở ngày mới không bị coi là trùng giờ
+  ---
+  duration_ms: 46.5313
+  type: 'test'
+  location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex10\\variants\\03-spec-driven\\tests\\reschedule-booking.test.mjs:306:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex10/variants/03-spec-driven/tests/reschedule-booking.test.mjs:340:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AC-04: Lịch đã hủy ở ngày mới không giữ chỗ và lịch trùng giờ ở phòng khác không chặn
+not ok 5 - AC-04: Lịch đã hủy ở ngày mới không giữ chỗ và lịch trùng giờ ở phòng khác không chặn
+  ---
+  duration_ms: 58.2231
+  type: 'test'
+  location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex10\\variants\\03-spec-driven\\tests\\reschedule-booking.test.mjs:348:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex10/variants/03-spec-driven/tests/reschedule-booking.test.mjs:387:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AC-05: Từ chối lịch gốc đã hủy, từ chối gửi lại trên ID cũ và từ chối ID không tồn tại
+not ok 6 - AC-05: Từ chối lịch gốc đã hủy, từ chối gửi lại trên ID cũ và từ chối ID không tồn tại
+  ---
+  duration_ms: 35.4829
+  type: 'test'
+  location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex10\\variants\\03-spec-driven\\tests\\reschedule-booking.test.mjs:393:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex10/variants/03-spec-driven/tests/reschedule-booking.test.mjs:409:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AC-06: Từ chối đặt lại sang ngày đã qua và giữ nguyên lịch gốc
+not ok 7 - AC-06: Từ chối đặt lại sang ngày đã qua và giữ nguyên lịch gốc
+  ---
+  duration_ms: 21.5642
+  type: 'test'
+  location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex10\\variants\\03-spec-driven\\tests\\reschedule-booking.test.mjs:459:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    404 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex10/variants/03-spec-driven/tests/reschedule-booking.test.mjs:475:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AC-07: Từ chối ngày rỗng, sai định dạng, 2026-02-30, trùng ngày gốc và chấp nhận năm nhuận hợp lệ
+not ok 8 - AC-07: Từ chối ngày rỗng, sai định dạng, 2026-02-30, trùng ngày gốc và chấp nhận năm nhuận hợp lệ
+  ---
+  duration_ms: 22.6642
+  type: 'test'
+  location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex10\\variants\\03-spec-driven\\tests\\reschedule-booking.test.mjs:482:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Payload {} phải trả 400
+    
+    404 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 404
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex10/variants/03-spec-driven/tests/reschedule-booking.test.mjs:515:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AC-08: Hồi quy chức năng Đổi giờ (reschedule) và Hủy lịch (cancel) sẵn có vẫn hoạt động đúng
+ok 9 - AC-08: Hồi quy chức năng Đổi giờ (reschedule) và Hủy lịch (cancel) sẵn có vẫn hoạt động đúng
+  ---
+  duration_ms: 69.1522
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 1
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3863.4032

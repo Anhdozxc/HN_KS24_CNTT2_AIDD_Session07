@@ -1,0 +1,28 @@
+================================================================
+EX10 FAIR EVALUATION: Phương pháp 1: Một câu (01-one-sentence)
+Endpoint: PATCH /api/bookings/:id/rebook
+Timestamp: 2026-12-15T04:20:48.617Z
+================================================================
+[T01 - Đặt lại thành công] HTTP 200 | Body: {"ok":true,"booking":{"id":4,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Demo cho khách","date":"2026-12-20","startTime":"14:00","endTime":"15:30"}}
+  Old row #2: {"id":2,"room_id":3,"owner":"Nam","title":"Demo cho khách","date":"2026-12-15","start_time":"14:00","end_time":"15:30","cancelled_at":"2026-12-15T04:20:48.932Z"}
+  New row:    {"id":4,"room_id":3,"owner":"Nam","title":"Demo cho khách","date":"2026-12-20","start_time":"14:00","end_time":"15:30","cancelled_at":null}
+  GET /api/bookings?owner=Nam hides old=true, shows new=true
+  Verdict: PASS
+[T02 - Trùng giờ] HTTP 409 | Body: {"error":"Phòng đã có người đặt trong giờ này"}
+  Row #2 unchanged=true, Row count 4->4
+  Verdict: PASS
+[T03 - Lịch gốc đã hủy] HTTP 404 | Body: {"error":"Không tìm thấy"}
+  Row #2 still cancelled=true, Row count 3->3
+  Verdict: PASS
+[T04 - Ngày đã qua (2026-12-10)] HTTP 200 | Body: {"ok":true,"booking":{"id":4,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Demo cho khách","date":"2026-12-10","startTime":"14:00","endTime":"15:30"}}
+  Row #2 unchanged=false, Row count 3->4
+  Verdict: FAIL
+[T05 - Giờ liền kề không chồng lấn] HTTP 200 | Body: {"ok":true,"booking":{"id":5,"roomId":3,"roomName":"Phòng Mai","owner":"Nam","title":"Demo cho khách","date":"2026-12-23","startTime":"14:00","endTime":"15:30"}}
+  Old row #2 cancelled=true, New row={"id":5,"room_id":3,"owner":"Nam","title":"Demo cho khách","date":"2026-12-23","start_time":"14:00","end_time":"15:30","cancelled_at":null}
+  Verdict: PASS
+[T06a - Ngày bỏ trống ("")] HTTP 400 | Body: {"error":"Ngày không hợp lệ"} | Sub-verdict: PASS
+[T06b - Ngày không hợp lệ ("2026-02-30")] HTTP 400 | Body: {"error":"Ngày không hợp lệ"} | Sub-verdict: PASS
+  Row #2 unchanged=true, Row count 3->3
+  Verdict: PASS
+
+SUMMARY (01-one-sentence): 5/6 PASS
