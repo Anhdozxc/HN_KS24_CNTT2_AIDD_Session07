@@ -1,0 +1,26 @@
+=== EX09 BASELINE VERIFICATION (OLD SPEC, UNMODIFIED CODE) ===
+Timestamp: 2026-12-15T03:50:50.417Z
+
+Seed rooms: [{"id":1,"name":"Phòng Sen","capacity":6},{"id":2,"name":"Phòng Trúc","capacity":10},{"id":3,"name":"Phòng Mai","capacity":20}]
+Seed bookings: [{"id":1,"room_id":1,"owner":"Nam","title":"Họp nhóm tuần","date":"2026-12-14","start_time":"09:00","end_time":"10:00","cancelled_at":null},{"id":2,"room_id":3,"owner":"Nam","title":"Demo cho khách","date":"2026-12-15","start_time":"14:00","end_time":"15:30","cancelled_at":null},{"id":3,"room_id":2,"owner":"Hà","title":"Phỏng vấn","date":"2026-12-14","start_time":"13:30","end_time":"14:30","cancelled_at":null}]
+
+[TC1a] POST 09:00-11:00 (120m, Phòng Sen)
+  Expected HTTP 201 | Actual HTTP 201 | Body: {"ok":true} | Verdict: PASS
+[TC1b] POST 09:00-11:01 (121m, Phòng Sen)
+  Expected HTTP 400 | Actual HTTP 400 | Body: {"error":"Mỗi lịch dài tối đa 2 giờ"} | Verdict: PASS
+[TC2a] POST 09:00-09:15 (15m, Phòng Sen)
+  Expected HTTP 201 | Actual HTTP 201 | Body: {"ok":true} | Verdict: PASS
+[TC2b] POST 09:00-09:14 (14m, Phòng Sen)
+  Expected HTTP 400 | Actual HTTP 400 | Body: {"error":"Mỗi lịch cần dài ít nhất 15 phút"} | Verdict: PASS
+
+[TC3-SETUP] Created test booking on 2026-12-24 09:00-10:00 -> HTTP 201
+  DB before PATCH (date=2026-12-24): [{"id":6,"room_id":1,"owner":"QA","title":"Baseline TC3 Target","date":"2026-12-24","start_time":"09:00","end_time":"10:00","cancelled_at":null}]
+[TC3] PATCH /api/bookings/6/reschedule -> 08:00-12:00 (240m, exceeds 2h)
+  Expected HTTP 400 (reject, old booking intact) | Actual HTTP 200 | Body: {"ok":true,"booking":{"id":7,"roomId":1,"roomName":"Phòng Sen","owner":"QA","title":"Baseline TC3 Target","date":"2026-12-24","startTime":"08:00","endTime":"12:00"}}
+  DB after PATCH (date=2026-12-24): [{"id":6,"room_id":1,"owner":"QA","title":"Baseline TC3 Target","date":"2026-12-24","start_time":"09:00","end_time":"10:00","cancelled_at":"2026-12-15T03:50:50.717Z"},{"id":7,"room_id":1,"owner":"QA","title":"Baseline TC3 Target","date":"2026-12-24","start_time":"08:00","end_time":"12:00","cancelled_at":null}]
+  Verdict: FAIL (DEFECT CONFIRMED: PATCH allows 4h duration and cancels old booking!)
+
+[TC3-EXTRA] PATCH /api/bookings/8/reschedule -> 09:00-09:10 (10m, below 15m)
+  Expected HTTP 400 | Actual HTTP 200 | Body: {"ok":true,"booking":{"id":9,"roomId":1,"roomName":"Phòng Sen","owner":"QA","title":"Baseline TC3b Short Target","date":"2026-12-25","startTime":"09:00","endTime":"09:10"}}
+  DB after PATCH (date=2026-12-25): [{"id":8,"room_id":1,"owner":"QA","title":"Baseline TC3b Short Target","date":"2026-12-25","start_time":"09:00","end_time":"10:00","cancelled_at":"2026-12-15T03:50:50.790Z"},{"id":9,"room_id":1,"owner":"QA","title":"Baseline TC3b Short Target","date":"2026-12-25","start_time":"09:00","end_time":"09:10","cancelled_at":null}]
+  Verdict: FAIL (DEFECT CONFIRMED: PATCH skips min duration check too!)

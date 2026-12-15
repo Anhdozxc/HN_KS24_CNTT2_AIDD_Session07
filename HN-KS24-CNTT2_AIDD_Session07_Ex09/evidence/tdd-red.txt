@@ -1,0 +1,231 @@
+﻿TAP version 13
+# (node:9996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Ex09 – Unit tests: checkDuration per room
+    # Subtest: Phòng Mai: accepts 15m and 240m (4h), rejects 14m and 241m (4h01m)
+    not ok 1 - Phòng Mai: accepts 15m and 240m (4h), rejects 14m and 241m (4h01m)
+      ---
+      duration_ms: 1.9841
+      type: 'test'
+      location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex09\\tests\\duration-limit.test.mjs:54:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + 'Mỗi lịch dài tối đa 2 giờ'
+        - null
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: ~
+      actual: 'Mỗi lịch dài tối đa 2 giờ'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex09/tests/duration-limit.test.mjs:56:12)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Test.start (node:internal/test_runner/test:944:17)
+        node:internal/test_runner/test:1440:71
+        node:internal/per_context/primordials:483:82
+        new Promise (<anonymous>)
+        new SafePromise (node:internal/per_context/primordials:451:29)
+        node:internal/per_context/primordials:483:9
+        Array.map (<anonymous>)
+      ...
+    # Subtest: Phòng Sen: accepts 15m and 120m (2h), rejects 14m and 121m (2h01m)
+    ok 2 - Phòng Sen: accepts 15m and 120m (2h), rejects 14m and 121m (2h01m)
+      ---
+      duration_ms: 0.2754
+      type: 'test'
+      ...
+    # Subtest: Phòng Trúc: accepts 120m (2h), rejects 121m (2h01m) and 14m
+    ok 3 - Phòng Trúc: accepts 120m (2h), rejects 121m (2h01m) and 14m
+      ---
+      duration_ms: 0.2144
+      type: 'test'
+      ...
+    1..3
+not ok 1 - Ex09 – Unit tests: checkDuration per room
+  ---
+  duration_ms: 3.8487
+  type: 'suite'
+  location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex09\\tests\\duration-limit.test.mjs:53:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Ex09 – Integration tests: room-specific duration limits (POST & PATCH)
+    # Subtest: Phòng Mai: POST 4 giờ (08:00–12:00) thành công
+    not ok 1 - Phòng Mai: POST 4 giờ (08:00–12:00) thành công
+      ---
+      duration_ms: 17.6987
+      type: 'test'
+      location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex09\\tests\\duration-limit.test.mjs:121:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        400 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 400
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex09/tests/duration-limit.test.mjs:133:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Phòng Mai: POST 4 giờ 1 phút (08:00–12:01) bị từ chối và không lưu
+    not ok 2 - Phòng Mai: POST 4 giờ 1 phút (08:00–12:01) bị từ chối và không lưu
+      ---
+      duration_ms: 6.3333
+      type: 'test'
+      location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex09\\tests\\duration-limit.test.mjs:137:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The input did not match the regular expression /4 giờ/. Input:
+        
+        'Mỗi lịch dài tối đa 2 giờ'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+      actual: 'Mỗi lịch dài tối đa 2 giờ'
+      operator: 'match'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex09/tests/duration-limit.test.mjs:151:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Phòng Sen: POST 2 giờ (09:00–11:00) thành công
+    ok 3 - Phòng Sen: POST 2 giờ (09:00–11:00) thành công
+      ---
+      duration_ms: 14.1152
+      type: 'test'
+      ...
+    # Subtest: Phòng Sen: POST 2 giờ 1 phút (09:00–11:01) bị từ chối
+    ok 4 - Phòng Sen: POST 2 giờ 1 phút (09:00–11:01) bị từ chối
+      ---
+      duration_ms: 8.0604
+      type: 'test'
+      ...
+    # Subtest: Phòng Trúc: POST 2 giờ thành công, 2 giờ 1 phút bị từ chối
+    ok 5 - Phòng Trúc: POST 2 giờ thành công, 2 giờ 1 phút bị từ chối
+      ---
+      duration_ms: 18.5375
+      type: 'test'
+      ...
+    # Subtest: Giới hạn tối thiểu 15 phút: đặt 15 phút thành công, 14 phút bị từ chối
+    ok 6 - Giới hạn tối thiểu 15 phút: đặt 15 phút thành công, 14 phút bị từ chối
+      ---
+      duration_ms: 16.3625
+      type: 'test'
+      ...
+    # Subtest: Đổi giờ hợp lệ: Phòng Mai đổi sang 4 giờ thành công và hủy bản ghi cũ
+    ok 7 - Đổi giờ hợp lệ: Phòng Mai đổi sang 4 giờ thành công và hủy bản ghi cũ
+      ---
+      duration_ms: 28.3891
+      type: 'test'
+      ...
+    # Subtest: Phòng Sen: Đổi giờ thành 2 giờ 1 phút bị từ chối và lịch cũ giữ nguyên
+    not ok 8 - Phòng Sen: Đổi giờ thành 2 giờ 1 phút bị từ chối và lịch cũ giữ nguyên
+      ---
+      duration_ms: 13.3364
+      type: 'test'
+      location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex09\\tests\\duration-limit.test.mjs:277:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex09/tests/duration-limit.test.mjs:285:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Phòng Mai & Phòng Trúc: Đổi giờ vượt trần hoặc dưới 15 phút bị từ chối, lịch cũ giữ nguyên
+    not ok 9 - Phòng Mai & Phòng Trúc: Đổi giờ vượt trần hoặc dưới 15 phút bị từ chối, lịch cũ giữ nguyên
+      ---
+      duration_ms: 13.0918
+      type: 'test'
+      location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex09\\tests\\duration-limit.test.mjs:294:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex09/tests/duration-limit.test.mjs:301:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Lịch đã đặt trước (3 giờ trên Phòng Sen) vẫn được giữ nguyên và không bị hủy khi đổi giờ sai
+    not ok 10 - Lịch đã đặt trước (3 giờ trên Phòng Sen) vẫn được giữ nguyên và không bị hủy khi đổi giờ sai
+      ---
+      duration_ms: 14.3327
+      type: 'test'
+      location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex09\\tests\\duration-limit.test.mjs:317:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///D:/ADV-k24%20%5BAI%20Driven%20Software%20Development%5D/LESSON07/HN-KS24-CNTT2_AIDD_Session07_Ex09/tests/duration-limit.test.mjs:330:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: Regression: trùng giờ trả 409; hủy lịch đánh dấu cancelled_at và nhường chỗ
+    ok 11 - Regression: trùng giờ trả 409; hủy lịch đánh dấu cancelled_at và nhường chỗ
+      ---
+      duration_ms: 24.4923
+      type: 'test'
+      ...
+    1..11
+not ok 2 - Ex09 – Integration tests: room-specific duration limits (POST & PATCH)
+  ---
+  duration_ms: 827.2172
+  type: 'suite'
+  location: 'D:\\ADV-k24 [AI Driven Software Development]\\LESSON07\\HN-KS24-CNTT2_AIDD_Session07_Ex09\\tests\\duration-limit.test.mjs:75:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 14
+# suites 2
+# pass 8
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 947.1388
+
