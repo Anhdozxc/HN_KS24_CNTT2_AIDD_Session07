@@ -1,0 +1,44 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime databases & logs
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Source homework bank (preserved locally, not pushed to submission repo)
+*.zip
+/ex01/
+/ex02/
+/ex03/
+/ex04/
+/ex05/
+/ex06/
+/ex07/
+/ex08/
+/ex09/
+/ex10/
+/ex11/
+/ex12/
+/ex14/
+/starter-booking-app/
+/templates/

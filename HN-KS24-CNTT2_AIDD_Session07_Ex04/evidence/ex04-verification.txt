@@ -1,0 +1,26 @@
+﻿=== EX04 VERIFICATION LOG ===
+Timestamp: 2026-12-15 10:49:02 +07:00
+
+--- Files in HN-KS24-CNTT2_AIDD_Session07_Ex04 ---
+HN-KS24-CNTT2_AIDD_Session07_Ex04\ai-log.md (6403 bytes)
+HN-KS24-CNTT2_AIDD_Session07_Ex04\docs\agent-review.md (8856 bytes)
+HN-KS24-CNTT2_AIDD_Session07_Ex04\docs\decisions.md (5137 bytes)
+HN-KS24-CNTT2_AIDD_Session07_Ex04\docs\initial-spec-audit.md (7530 bytes)
+HN-KS24-CNTT2_AIDD_Session07_Ex04\docs\specs\booking-window.md (6313 bytes)
+HN-KS24-CNTT2_AIDD_Session07_Ex04\docs\spec-validation.md (11272 bytes)
+HN-KS24-CNTT2_AIDD_Session07_Ex04\evidence\spec-diff.patch (7543 bytes)
+HN-KS24-CNTT2_AIDD_Session07_Ex04\README.md (2395 bytes)
+
+--- Check for prohibited application code files (.js/.jsx/.ts/.tsx/.html/.css/.sql/.json) ---
+PASS: 0 application code files found.
+
+--- Source ex04 files SHA256 (untouched check) ---
+D41D1753D0E44D5A0705D69754F1E70CA748BE8A9007DE74B6EEEEE1FB0DAF6C  ex04\docs\team-answers.md
+1E57CA059087FE8C13C5FC92886046EA49F1ACCE640F03016B0FF1CFF9883DB8  ex04\docs\specs\booking-window.md
+
+--- Spec 5-section heading check ---
+## Vấn đề
+## Phạm vi
+## Hành vi
+## Trường hợp biên
+## Tiêu chí nghiệm thu
